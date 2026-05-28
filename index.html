@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bouquet Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="logo">✿</span>
+        <div>
+          <h1>Bouquet Builder</h1>
+          <p class="tagline">Browse every flower. Build your perfect arrangement.</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span id="total-count">— flowers</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── LEFT: Flower Browser ─────────────────────── -->
+    <section class="panel panel-browser">
+      <div class="browser-top">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+          <input type="text" id="search-input" placeholder="Search by name or color…" autocomplete="off" spellcheck="false">
+          <button id="clear-search" class="clear-x" title="Clear search">✕</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter-row">
+            <span class="filter-label">Color</span>
+            <div class="color-chips" id="color-filters">
+              <button class="chip chip-color active" data-color="all">All</button>
+              <button class="chip chip-color" data-color="red"    style="--dot:#e53935">Red</button>
+              <button class="chip chip-color" data-color="pink"   style="--dot:#e91e8c">Pink</button>
+              <button class="chip chip-color" data-color="white"  style="--dot:#bdbdbd">White</button>
+              <button class="chip chip-color" data-color="yellow" style="--dot:#fdd835">Yellow</button>
+              <button class="chip chip-color" data-color="orange" style="--dot:#fb8c00">Orange</button>
+              <button class="chip chip-color" data-color="purple" style="--dot:#8e24aa">Purple</button>
+              <button class="chip chip-color" data-color="blue"   style="--dot:#1e88e5">Blue</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Season</span>
+            <div class="season-chips" id="season-filters">
+              <button class="chip active" data-season="all">All</button>
+              <button class="chip" data-season="spring">Spring</button>
+              <button class="chip" data-season="summer">Summer</button>
+              <button class="chip" data-season="fall">Fall</button>
+              <button class="chip" data-season="winter">Winter</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Type</span>
+            <div class="type-chips" id="type-filters">
+              <button class="chip active" data-type="all">All</button>
+              <button class="chip" data-type="classic">Classic</button>
+              <button class="chip" data-type="wildflower">Wildflower</button>
+              <button class="chip" data-type="tropical">Tropical</button>
+              <button class="chip" data-type="cottage">Cottage</button>
+              <button class="chip" data-type="bulb">Bulb</button>
+              <button class="chip" data-type="filler">Filler</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <span id="result-count"></span>
+        </div>
+      </div>
+
+      <div class="flower-grid" id="flower-grid">
+        <div class="loading-grid">
+          <div class="spinner"></div>
+          <p>Loading flowers…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RIGHT: Bouquet Builder ───────────────────── -->
+    <section class="panel panel-bouquet">
+      <div class="bouquet-header">
+        <div>
+          <h2>Your Bouquet</h2>
+          <span class="bouquet-count" id="bouquet-count">0 flowers</span>
+        </div>
+        <div class="bouquet-actions">
+          <button id="clear-btn" class="btn-ghost" disabled>Clear All</button>
+          <button id="download-btn" class="btn-primary" disabled>Save PNG</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="bouquet-canvas" width="460" height="560"></canvas>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">🌿</div>
+          <p>Click any flower on the left<br>to start your bouquet</p>
+        </div>
+      </div>
+
+      <div class="style-options">
+        <div class="style-group">
+          <span class="style-label">Wrap</span>
+          <div class="style-chips" id="wrap-options">
+            <button class="chip active" data-wrap="kraft">Kraft</button>
+            <button class="chip" data-wrap="white">White</button>
+            <button class="chip" data-wrap="black">Black</button>
+            <button class="chip" data-wrap="sage">Sage</button>
+            <button class="chip" data-wrap="blush">Blush</button>
+          </div>
+        </div>
+        <div class="style-group">
+          <span class="style-label">Ribbon</span>
+          <div class="style-chips" id="ribbon-options">
+            <button class="chip active" data-ribbon="gold">Gold</button>
+            <button class="chip" data-ribbon="white">White</button>
+            <button class="chip" data-ribbon="red">Red</button>
+            <button class="chip" data-ribbon="forest">Forest</button>
+            <button class="chip" data-ribbon="none">None</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="selected-list" id="selected-list">
+        <!-- flower remove chips appear here -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/flowers-data.js"></script>
+  <script src="js/bouquet-renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
